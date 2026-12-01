@@ -135,7 +135,11 @@ describe('placeholder check', () => {
     });
     // Launching email-only: the contact form stays off until email sending is set up.
     await expect(live.getSettings()).resolves.toMatchObject({ contactFormEnabled: false });
-    await expect(live.listReleases()).resolves.toEqual([]);
+    // Releases load and pass validation; each one can be opened by its slug.
+    const releases = await live.listReleases();
+    for (const { slug } of releases) {
+      await expect(live.getReleaseBySlug(slug)).resolves.toMatchObject({ slug });
+    }
   });
 });
 

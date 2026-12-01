@@ -10,6 +10,16 @@ import pngToIco from 'png-to-ico';
 import PDFDocument from 'pdfkit';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+// Retired: the site now uses the triangle mark (scripts/site.mjs, `npm run site`). This script
+// still describes the old Seven Swaras pack, and running it would delete app-icon/ and source/
+// and put the dots back on the website, so it only runs when asked for explicitly.
+if (process.env.BUILD_SEVEN_SWARAS !== '1') {
+  console.error(
+    'The Seven Swaras pack is retired. For the current mark and website icons run `npm run site`.',
+  );
+  process.exit(1);
+}
 const out = (...p) => path.join(ROOT, ...p);
 
 // ---------------------------------------------------------------------------------------------

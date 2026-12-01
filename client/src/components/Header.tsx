@@ -28,9 +28,6 @@ export function Header({ menuOpen, setMenuOpen }: HeaderProps) {
   // Scrolled down: the header stays at the top, compact, showing only the icon.
   const scrolled = useScrolled();
   const compact = scrolled && !menuOpen;
-  // Hovering or focusing the home link makes the icon play the scale again.
-  const [plays, setPlays] = useState(0);
-  const playScale = () => setPlays((n) => n + 1);
 
   // While the mobile menu is open: Escape closes it, the page behind does not scroll,
   // and growing to desktop width closes it (the inline nav takes over).
@@ -71,14 +68,8 @@ export function Header({ menuOpen, setMenuOpen }: HeaderProps) {
           compact ? 'py-3 md:py-4' : 'py-5 md:py-7',
         )}
       >
-        <Link
-          to="/"
-          onClick={closeMenu}
-          onMouseEnter={playScale}
-          onFocus={playScale}
-          className="flex items-center text-2xl md:text-[1.75rem]"
-        >
-          <BrandIcon flat={compact} play={plays} className="h-[1.15em]" />
+        <Link to="/" onClick={closeMenu} className="flex items-center text-2xl md:text-[1.75rem]">
+          <BrandIcon className="h-[1.05em]" />
           {/* Collapses away when scrolled, leaving the icon. It stays in the accessibility tree,
               so the link is still named "Aaroh". */}
           <span

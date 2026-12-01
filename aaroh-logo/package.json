@@ -5,7 +5,8 @@
   "description": "Aaroh Entertainment Limited logo asset pack generator",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "site": "node scripts/site.mjs"
   },
   "license": "UNLICENSED",
   "dependencies": {

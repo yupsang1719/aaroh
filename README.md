@@ -351,14 +351,15 @@ Run from the repository root.
 ## Changing the look
 
 - **Colours, fonts and type sizes** are all in `client/tailwind.config.ts`.
-- **Logo and icons** come from the logo pack in `aaroh-logo/` (see its README). Its generator
-  also writes the website's files: `client/public/brand/icon.svg` (the dots beside the name in
-  the header; the name itself is text in the display font), `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`
-  (the logo in search results), `og-default.png` (1200×630, the share image for pages without
-  their own), plus `client/public/favicon.ico` and `site.webmanifest`. To change the logo or a
-  brand colour, edit `aaroh-logo/scripts/build.mjs`, run `npm run build` in `aaroh-logo/`, then
-  rebuild the site. The icon's dots use `var(--logo-ink)` (the site sets it to the text
-  colour) and its gold dot `var(--logo-accent)`.
+- **Logo and icons**: the mark is the cyan and orange triangle "A", drawn in
+  `aaroh-logo/scripts/site.mjs`. Run `npm run site` in `aaroh-logo/` to regenerate
+  `aaroh-logo/source/aaroh-mark.svg`, the app icons in `aaroh-logo/app-icon/` and the website's
+  files: `client/public/brand/icon.svg` (the mark beside the name in the header; the name itself
+  is text in the display font), `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`,
+  `icon-512.png` (the logo in search results), `og-default.png` (1200×630, the share image for
+  pages without their own) and `client/public/favicon.ico`. Then rebuild the site. The mark
+  keeps its own colours; the site's colours stay as set in `client/tailwind.config.ts`. (The
+  older Seven Swaras dots pack in `aaroh-logo/svg`, `png`, `brand-sheet` is retired.)
 - Keep the site colour tokens in `client/tailwind.config.ts` in step with the brand colours.
 
 ## Moving content to a CMS later

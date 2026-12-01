@@ -1,1 +1,131 @@
-[]
+[
+  {
+    "title": "Kali Raat",
+    "slug": "kali-raat",
+    "artist": "Kunal Ganjawala",
+    "releaseDate": "2026-12-01",
+    "summary": "Love beyond lifetimes: two lovers who find each other again in every life they are born into.",
+    "story": "Kali Raat is a love story that does not end.\n\nTwo lovers meet, and fall in love. Then life ends, and begins again. In each new birth they find their way back to one another, and fall in love once more. Different lives, the same two hearts.\n\nThe song carries that longing across lifetimes. Kunal Ganjawala sings it; the film follows the lovers through each return.",
+    "youtubeId": "QTYKogLwd7g",
+    "streamingLinks": {
+      "other": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=QTYKogLwd7g"
+        }
+      ]
+    },
+    "coverImage": {
+      "url": "/media/kali-raat-cover.jpg",
+      "alt": "Kali Raat poster: the lovers in wedding clothes above Kunal Ganjawala singing, with an old haveli at dusk"
+    },
+    "stills": [
+      {
+        "url": "/media/kali-raat-poster.jpg",
+        "alt": "Kali Raat film poster: the lovers in wedding clothes, Kunal Ganjawala singing with Ankit Gajera and Shree Malik, above an old haveli at dusk, with the full credits",
+        "caption": "The poster."
+      }
+    ],
+    "credits": [
+      {
+        "role": "Singer",
+        "name": "Kunal Ganjawala"
+      },
+      {
+        "role": "Lyrics",
+        "name": "Dr. Rachayita (Tulsa)"
+      },
+      {
+        "role": "Music composer",
+        "name": "Shikhar Santosh"
+      },
+      {
+        "role": "Producer",
+        "name": "Dr. Rachayita Pant"
+      },
+      {
+        "role": "Music production",
+        "name": "Saurabh Lokhande"
+      },
+      {
+        "role": "Featuring",
+        "name": "Ankit Gajera & Shree Malik"
+      },
+      {
+        "role": "Studio",
+        "name": "Krishna"
+      },
+      {
+        "role": "Dubbing",
+        "name": "Vox-Aamir"
+      },
+      {
+        "role": "Mix & mastering",
+        "name": "Rupjeet Das"
+      },
+      {
+        "role": "Director",
+        "name": "Shikhar Santosh"
+      },
+      {
+        "role": "Story",
+        "name": "Dr. Rachayita Pant"
+      },
+      {
+        "role": "Director of Photography",
+        "name": "Prasanna, Arjun, Bablu"
+      },
+      {
+        "role": "Edit",
+        "name": "Shann Thapa"
+      },
+      {
+        "role": "Line production",
+        "name": "Ashish Bhandari"
+      },
+      {
+        "role": "Styling",
+        "name": "Eva Poudel Lamichhane"
+      },
+      {
+        "role": "Assistant stylist",
+        "name": "Khushi Rathi"
+      },
+      {
+        "role": "Make-up",
+        "name": "Priyanshu"
+      },
+      {
+        "role": "Hair",
+        "name": "Abuzer"
+      },
+      {
+        "role": "Outfits",
+        "name": "Saundaryam – A Beauty Hub"
+      },
+      {
+        "role": "Post-production studio",
+        "name": "3 Caps Team"
+      },
+      {
+        "role": "Post-production editor & colourist",
+        "name": "Padam Timilsina"
+      },
+      {
+        "role": "Post producer",
+        "name": "Dr. Rachayita Pant"
+      },
+      {
+        "role": "Executive producer",
+        "name": "Dr. Ravi Pant"
+      },
+      {
+        "role": "Music publisher",
+        "name": "Aaroh Entertainment Limited"
+      }
+    ],
+    "featured": true,
+    "published": true,
+    "order": 1
+  }
+]

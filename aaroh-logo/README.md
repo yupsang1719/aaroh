@@ -1,5 +1,14 @@
 # Aaroh Entertainment Limited: logo asset pack
 
+> **Current mark: the triangle "A"** in cyan and orange, redrawn as vector from
+> `app-icon/aaroh entertainment copy.png`. `npm run site` (`scripts/site.mjs`) writes
+> `source/aaroh-mark.svg`, the app icons in `app-icon/` and the website's icons and share image.
+>
+> Everything below describes the earlier **Seven Swaras** pack, now retired. Its files in
+> `svg/`, `png/`, `favicon/`, `social/` and `brand-sheet/` are kept for reference only, and
+> `npm run build` refuses to run unless `BUILD_SEVEN_SWARAS=1` is set (it would delete
+> `app-icon/` and `source/`).
+
 The mark is **Seven Swaras**: seven dots rising from bottom left to top right, each a little
 larger than the last, like the seven notes of the ascending scale (Sa Re Ga Ma Pa Dha Ni).
 Six are teal; the seventh, the largest, is gold.
