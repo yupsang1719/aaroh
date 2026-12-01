@@ -11,7 +11,7 @@ export function FeaturedRelease({ release }: { release: ReleaseSummary }) {
     <section aria-labelledby="featured-title" className="wrap">
       <div className="theatre">
         <Reveal>
-          <div className="mb-6 flex items-baseline justify-between gap-4 border-t border-line pt-5 md:mb-16">
+          <div className="mb-6 flex items-baseline justify-between gap-4 border-t border-line pt-5 md:mb-12">
             <p className="eyebrow">Latest release</p>
             <Link to="/work" className="link text-sm">
               All work
@@ -27,7 +27,7 @@ export function FeaturedRelease({ release }: { release: ReleaseSummary }) {
           />
         </Reveal>
 
-        <Reveal className="mt-10 grid gap-5 md:mt-16 md:grid-cols-12 md:gap-10">
+        <Reveal className="mt-8 grid gap-5 md:mt-12 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-7">
             <h2 id="featured-title" className="font-display text-display-md font-semibold">
               <Link

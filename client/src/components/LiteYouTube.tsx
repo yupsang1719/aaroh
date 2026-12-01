@@ -3,7 +3,6 @@ import type { Image } from '@aaroh/shared';
 import { Link } from 'react-router';
 import { Img } from './Img';
 import { cn } from '../lib/cn';
-import { BrandIcon } from './Logo';
 
 interface LiteYouTubeProps {
   videoId: string;
@@ -39,12 +38,11 @@ export function LiteYouTube({ videoId, title, poster, priority, className }: Lit
   return (
     <div className={cn('theatre', className)}>
       {/*
-        The stage: a deep-teal frame (our ink colour) whose edges blur softly into the page, so
-        the video sits inside the site instead of on top of it. Its box-shadow is drawn outside
-        the box without adding page width, so it never causes sideways scrolling on phones.
+        A soft glow in our ink teal behind the player, so its edges settle into the page. The
+        box-shadow is drawn outside the box without adding page width (no sideways scrolling).
       */}
-      <div className="on-ink rounded-2xl p-2 shadow-[0_0_28px_14px_theme(colors.ink)] sm:p-3 md:rounded-3xl md:p-4 md:shadow-[0_0_64px_28px_theme(colors.ink)]">
-        <div className="relative aspect-video overflow-hidden rounded-lg bg-ink md:rounded-xl">
+      <div>
+        <div className="relative aspect-video overflow-hidden rounded-md bg-ink shadow-[0_0_40px_6px_rgb(22_58_55/0.32)] md:rounded-lg md:shadow-[0_0_80px_12px_rgb(22_58_55/0.32)]">
           {active ? (
             <iframe
               // Focus moves into the player so keyboard users can control it straight away.
@@ -71,8 +69,6 @@ export function LiteYouTube({ videoId, title, poster, priority, className }: Lit
                 sizes="(min-width: 1088px) 1024px, 100vw"
                 className="h-full w-full object-cover"
               />
-              {/* The poster's edges fade into the stage. */}
-              <span className="absolute inset-0 shadow-[inset_0_0_24px_8px_theme(colors.ink)] md:shadow-[inset_0_0_48px_16px_theme(colors.ink)]" />
               <span className="absolute inset-0 bg-black/0 transition-colors duration-200 group-hover:bg-black/15" />
               {/* YouTube's own play button shape, so it reads as a YouTube video at a glance. */}
               <svg
@@ -91,23 +87,16 @@ export function LiteYouTube({ videoId, title, poster, priority, className }: Lit
           )}
         </div>
 
-        {/* Our mark on the stage, and (before play) the note that YouTube may set cookies. */}
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-1 pb-0.5 pt-2.5 md:pt-3.5">
-          <span className="flex items-center gap-2 font-display text-sm font-semibold tracking-display text-ink-fg">
-            <BrandIcon className="h-4" />
-            Aaroh
-          </span>
-          {!active && (
-            // Pressing play connects to YouTube, which may set cookies (see the privacy notice).
-            <p className="text-[0.7rem] leading-snug text-ink-muted md:text-xs">
-              Plays from YouTube in privacy-enhanced mode; YouTube may set cookies once you press
-              play.{' '}
-              <Link to="/privacy" className="link">
-                Privacy
-              </Link>
-            </p>
-          )}
-        </div>
+        {!active && (
+          // Pressing play connects to YouTube, which may set cookies (see the privacy notice).
+          <p className="mt-3 text-xs text-muted">
+            Plays from YouTube in privacy-enhanced mode. YouTube may set cookies once you press
+            play.{' '}
+            <Link to="/privacy" className="link">
+              Privacy
+            </Link>
+          </p>
+        )}
       </div>
     </div>
   );
