@@ -18,8 +18,8 @@ const EMBED_ORIGIN = 'https://www.youtube-nocookie.com';
 /**
  * Click-to-load YouTube player. Shows a poster and a YouTube-style play button; the YouTube
  * iframe (and its ~1 MB of scripts) only loads after a click, then plays with YouTube's own
- * controls. Sized like YouTube's theatre mode: centred, at most 64rem wide and never taller
- * than 70% of the screen, so the whole player and its controls fit in view.
+ * controls. Sized like YouTube's theatre mode (the `.theatre` column, see index.css), so the
+ * whole player and its controls fit in view.
  */
 export function LiteYouTube({ videoId, title, poster, priority, className }: LiteYouTubeProps) {
   const [active, setActive] = useState(false);
@@ -36,7 +36,7 @@ export function LiteYouTube({ videoId, title, poster, priority, className }: Lit
   };
 
   return (
-    <div className={cn('mx-auto w-full max-w-[min(64rem,calc(70svh*16/9))]', className)}>
+    <div className={cn('theatre', className)}>
       <div className="relative aspect-video overflow-hidden bg-fg">
         {active ? (
           <iframe

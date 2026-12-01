@@ -49,6 +49,16 @@
     @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12;
   }
 
+  /*
+   * The video column, like YouTube's theatre mode: centred, at most 64rem wide and short enough
+   * that a 16:9 player fits in 70% of the screen (but never narrower than 48rem). Release pages
+   * set their title, story and credits in the same column so every edge lines up with the video.
+   */
+  .theatre {
+    @apply mx-auto w-full;
+    max-width: min(64rem, max(48rem, 70svh * 16 / 9));
+  }
+
   /* Small uppercase label above sections and in meta rows, led by a short accent rule. */
   .eyebrow {
     @apply text-xs font-medium uppercase tracking-[0.14em] text-muted;

@@ -32,21 +32,24 @@ function Release({ release }: { release: ReleaseDetail }) {
     <article>
       <Seo meta={releaseMeta(release)} jsonLd={releaseJsonLd(SITE_URL, release)} />
 
-      <header className="wrap pb-10 pt-10 md:pb-16 md:pt-20">
-        <p className="eyebrow">
-          <Link to="/work" className="hover:text-fg">
-            Work
-          </Link>{' '}
-          / {formatDate(release.releaseDate)}
-        </p>
-        <h1 className="mt-4 font-display text-display-lg font-semibold">{release.title}</h1>
-        <p className="mt-4 text-xl md:text-2xl">{release.artist}</p>
-        {release.summary && (
-          <p className="mt-6 max-w-2xl text-lg text-muted md:text-xl">{release.summary}</p>
-        )}
+      {/* Title, video, story and credits share the video's column, so their edges line up. */}
+      <header className="wrap pt-10 md:pt-16">
+        <div className="theatre">
+          <p className="eyebrow">
+            <Link to="/work" className="hover:text-fg">
+              Work
+            </Link>{' '}
+            / {formatDate(release.releaseDate)}
+          </p>
+          <h1 className="mt-4 font-display text-display-md font-semibold">{release.title}</h1>
+          <p className="mt-2 text-lg md:text-xl">{release.artist}</p>
+          {release.summary && (
+            <p className="mt-4 max-w-2xl text-base text-muted md:text-lg">{release.summary}</p>
+          )}
+        </div>
       </header>
 
-      <div className="wrap">
+      <div className="wrap mt-8 md:mt-10">
         <LiteYouTube
           videoId={release.youtubeId}
           title={`${release.title} — ${release.artist} (music video)`}
@@ -55,53 +58,57 @@ function Release({ release }: { release: ReleaseDetail }) {
         />
       </div>
 
-      <div className="wrap mt-16 grid gap-16 md:mt-24 lg:grid-cols-12 lg:gap-10">
-        {release.story && (
-          <Reveal as="section" aria-labelledby="story" className="lg:col-span-7">
-            <h2 id="story" className="eyebrow">
-              The story
-            </h2>
-            <div className="mt-6 space-y-6 text-lg leading-relaxed md:text-xl md:leading-relaxed">
-              {paragraphs(release.story).map((p, i) => (
-                <p key={i} className="whitespace-pre-line">
-                  {p}
-                </p>
-              ))}
-            </div>
-          </Reveal>
-        )}
+      <div className="wrap mt-12 md:mt-16">
+        <div className="theatre grid gap-12 md:grid-cols-12 md:gap-10">
+          {release.story && (
+            <Reveal as="section" aria-labelledby="story" className="md:col-span-7">
+              <h2 id="story" className="eyebrow">
+                The story
+              </h2>
+              <div className="mt-5 space-y-5 text-base leading-relaxed md:text-lg md:leading-relaxed">
+                {paragraphs(release.story).map((p, i) => (
+                  <p key={i} className="whitespace-pre-line">
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </Reveal>
+          )}
 
-        <div className="space-y-14 lg:col-span-4 lg:col-start-9">
-          {hasListen && (
-            <Reveal as="section" aria-labelledby="listen">
-              <h2 id="listen" className="eyebrow">
-                Listen
-              </h2>
-              <div className="mt-5">
-                <StreamingLinks links={release.streamingLinks} />
-              </div>
-            </Reveal>
-          )}
-          {release.credits.length > 0 && (
-            <Reveal as="section" aria-labelledby="credits">
-              <h2 id="credits" className="eyebrow">
-                Credits
-              </h2>
-              <div className="mt-5">
-                <Credits credits={release.credits} />
-              </div>
-            </Reveal>
-          )}
+          <div className="space-y-12 md:col-span-5">
+            {hasListen && (
+              <Reveal as="section" aria-labelledby="listen">
+                <h2 id="listen" className="eyebrow">
+                  Listen
+                </h2>
+                <div className="mt-5">
+                  <StreamingLinks links={release.streamingLinks} />
+                </div>
+              </Reveal>
+            )}
+            {release.credits.length > 0 && (
+              <Reveal as="section" aria-labelledby="credits">
+                <h2 id="credits" className="eyebrow">
+                  Credits
+                </h2>
+                <div className="mt-5">
+                  <Credits credits={release.credits} />
+                </div>
+              </Reveal>
+            )}
+          </div>
         </div>
       </div>
 
       {release.stills.length > 0 && (
-        <section aria-labelledby="stills" className="wrap mt-20 md:mt-32">
-          <h2 id="stills" className="eyebrow mb-6 md:mb-10">
-            Stills and behind the scenes
-          </h2>
-          <Gallery images={release.stills} title={release.title} />
-        </section>
+        <div className="wrap mt-16 md:mt-24">
+          <section aria-labelledby="stills" className="theatre">
+            <h2 id="stills" className="eyebrow mb-6 md:mb-8">
+              Stills and behind the scenes
+            </h2>
+            <Gallery images={release.stills} title={release.title} />
+          </section>
+        </div>
       )}
 
       <ReleaseNav previous={release.previous} next={release.next} />
@@ -118,8 +125,8 @@ function ReleaseNav({
 }) {
   if (!previous && !next) return null;
   return (
-    <nav aria-label="More releases" className="wrap mt-20 md:mt-32">
-      <ul className="grid border-t border-line sm:grid-cols-2">
+    <nav aria-label="More releases" className="wrap mt-16 md:mt-24">
+      <ul className="theatre grid border-t border-line sm:grid-cols-2">
         {/* An empty "previous" slot keeps "next" on the right on wider screens only. */}
         <li
           className={
