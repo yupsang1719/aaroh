@@ -49,7 +49,7 @@ function Release({ release }: { release: ReleaseDetail }) {
         </div>
       </header>
 
-      <div className="wrap mt-8 md:mt-10">
+      <div className="wrap mt-10 md:mt-16">
         <LiteYouTube
           videoId={release.youtubeId}
           title={`${release.title} — ${release.artist} (music video)`}
@@ -58,7 +58,7 @@ function Release({ release }: { release: ReleaseDetail }) {
         />
       </div>
 
-      <div className="wrap mt-12 md:mt-16">
+      <div className="wrap mt-14 md:mt-24">
         <div className="theatre grid gap-12 md:grid-cols-12 md:gap-10">
           {release.story && (
             <Reveal as="section" aria-labelledby="story" className="md:col-span-7">
