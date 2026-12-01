@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import type { Image } from '@aaroh/shared';
 import { Link } from 'react-router';
 import { Img } from './Img';
+import { cn } from '../lib/cn';
 
 interface LiteYouTubeProps {
   videoId: string;
@@ -15,8 +16,10 @@ interface LiteYouTubeProps {
 const EMBED_ORIGIN = 'https://www.youtube-nocookie.com';
 
 /**
- * Click-to-load YouTube player. Shows a poster and a play button; the YouTube iframe
- * (and its ~1 MB of scripts) only loads after a click.
+ * Click-to-load YouTube player. Shows a poster and a YouTube-style play button; the YouTube
+ * iframe (and its ~1 MB of scripts) only loads after a click, then plays with YouTube's own
+ * controls. Sized like YouTube's theatre mode: centred, at most 64rem wide and never taller
+ * than 70% of the screen, so the whole player and its controls fit in view.
  */
 export function LiteYouTube({ videoId, title, poster, priority, className }: LiteYouTubeProps) {
   const [active, setActive] = useState(false);
@@ -33,14 +36,14 @@ export function LiteYouTube({ videoId, title, poster, priority, className }: Lit
   };
 
   return (
-    <div className={className}>
+    <div className={cn('mx-auto w-full max-w-[min(64rem,calc(70svh*16/9))]', className)}>
       <div className="relative aspect-video overflow-hidden bg-fg">
         {active ? (
           <iframe
             // Focus moves into the player so keyboard users can control it straight away.
             ref={(el) => el?.focus()}
             className="absolute inset-0 h-full w-full"
-            src={`${EMBED_ORIGIN}/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`}
+            src={`${EMBED_ORIGIN}/embed/${videoId}?autoplay=1&controls=1&playsinline=1&rel=0`}
             title={title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
@@ -58,18 +61,23 @@ export function LiteYouTube({ videoId, title, poster, priority, className }: Lit
               src={poster.url}
               alt=""
               priority={priority}
-              sizes="(min-width: 1680px) 1600px, 100vw"
-              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              sizes="(min-width: 1088px) 1024px, 100vw"
+              className="h-full w-full object-cover"
             />
-            <span className="absolute inset-0 bg-fg/10 transition-colors duration-300 group-hover:bg-fg/20" />
-            <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-3 rounded-full bg-bg py-3 pl-4 pr-6 text-sm font-medium text-fg shadow-sm transition-transform duration-300 group-hover:scale-105 md:py-4 md:pl-5 md:pr-7 md:text-base">
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-current">
-                <path d="M7 4.5v15l13-7.5z" />
-              </svg>
-              <span>
-                Play <span className="sr-only">video: {title}</span>
-              </span>
-            </span>
+            <span className="absolute inset-0 bg-black/0 transition-colors duration-200 group-hover:bg-black/15" />
+            {/* YouTube's own play button shape, so it reads as a YouTube video at a glance. */}
+            <svg
+              viewBox="0 0 68 48"
+              aria-hidden="true"
+              className="absolute left-1/2 top-1/2 h-12 w-[68px] -translate-x-1/2 -translate-y-1/2"
+            >
+              <path
+                d="M66.5 7.7c-.8-2.9-2.5-5.4-5.4-6.2C55.8.1 34 0 34 0S12.2.1 6.9 1.6c-3 .7-4.6 3.2-5.4 6.1C.1 13 0 24 0 24s.1 11 1.5 16.3c.8 2.9 2.5 5.4 5.4 6.2C12.2 47.9 34 48 34 48s21.8-.1 27.1-1.6c3-.7 4.6-3.2 5.4-6.1C67.9 35 68 24 68 24s-.1-11-1.5-16.3z"
+                className="fill-[#212121] opacity-80 transition-[fill,opacity] duration-200 group-hover:fill-[#FF0000] group-hover:opacity-100 group-focus-visible:fill-[#FF0000] group-focus-visible:opacity-100"
+              />
+              <path d="M45 24 27 14v20z" fill="#fff" />
+            </svg>
+            <span className="sr-only">Play video: {title}</span>
           </button>
         )}
       </div>
